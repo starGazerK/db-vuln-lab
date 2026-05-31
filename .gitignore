@@ -1,0 +1,7 @@
+.vscode/
+.codegraph/
+__pycache__/
+*.pyc
+
+# 忽略特定文件
+README1.md
