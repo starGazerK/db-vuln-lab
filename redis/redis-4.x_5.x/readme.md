@@ -1,14 +1,16 @@
-### **Redis 4.x/5.x 主从复制导致的命令执行**
+# Redis 4.x/5.x 主从复制引发的远程命令执行漏洞复现
 
-Redis是著名的开源Key-Value数据库，其具备在沙箱中执行Lua脚本的能力。
+## 1. 漏洞简介
+Redis 是一款著名的开源 Key-Value 数据库，具备在沙箱中执行 Lua 脚本的能力。
 
-Redis未授权访问在4.x/5.0.5以前版本下，我们可以使用master/slave模式加载远程模块，通过动态链接库的方式执行任意命令。
+在 Redis 4.x 到 5.0.5 之前的版本中，如果环境存在未授权访问漏洞，攻击者可以利用 Redis 的 `master/slave` (主从同步) 模式加载远程模块，从而通过利用恶意构建的动态链接库（`.so` 文件）在目标系统上直接执行任意操作命令。
 
-漏洞POC链接：``https://github.com/vulhub/redis-rogue-getshell``
+## 2. 漏洞利用与复现
+本实验依靠开源利用工具对该漏洞进行验证，无需过多手动配置。
+- **漏洞 PoC 工具链接**：[https://github.com/vulhub/redis-rogue-getshell](https://github.com/vulhub/redis-rogue-getshell)
 
-使用此POC可以直接执行命令
-
+使用此 PoC 建立与目标靶机的连接后，可直接与之交互并执行服务器原生系统命令：
 
 <p align="center">
-  <img src="image.png" width="70%"/>
+  <img src="image.png" width="50%" alt="使用 POC 成功获取 Shell 并执行命令" />
 </p>
